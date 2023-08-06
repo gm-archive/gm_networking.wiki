@@ -18,9 +18,9 @@ If someone is connecting, disconnecting, or server sends data to itself, `_sock`
 
 If `_sock` have different value, it's rather data from already connected client. To ensure, we're checking if that socket is on our clients list:
 ```gml
-		if (!ds_map_find_value(clients, _sock) < 0) {
-			exit; // don't process
-		}
+if (!ds_map_find_value(clients, _sock) < 0) {
+    exit;
+}
 ```
 
 ### Commands

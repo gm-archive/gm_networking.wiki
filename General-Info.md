@@ -37,3 +37,10 @@ All variables which we can find in Async Event responsible for receiving user da
 All objects which are needed by server, are inside `Objects > client` Group.
 
 ... todo ...
+
+## Commands
+
+| Command Name  | Value | When received by Client | When send by Client | When received by Server | When send by Server |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| COMMAND_POSITION  | 1 | - | Current position of client | Update obj_server_player@socket  | - |
+| COMMAND_POSITION  | 1 | - | Current position of client | Update obj_server_player@socket  | - |

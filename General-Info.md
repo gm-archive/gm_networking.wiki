@@ -43,4 +43,6 @@ All objects which are needed by server, are inside `Objects > client` Group.
 | Command Name  | Value | When received by Client | When send by Client | When received by Server | When send by Server |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | COMMAND_POSITION  | 1 | - | Current position of client | Update obj_server_player@socket  | - |
-| COMMAND_POSITION  | 1 | - | Current position of client | Update obj_server_player@socket  | - |
+| COMMAND_PLAYERS_POS | 2 | - | Current position of client | Update obj_server_player@socket  | - |
+| COMMAND_FIRE | 3 | Create bullet created by someone else | Send info when shooting | Someone shoot, resend that info to others | Sends info about received bullet |
+| COMMAND_PING | 4 | - | Set timeout to 0 | - | Sent when there's only 1 player to confirm that you're still connected |

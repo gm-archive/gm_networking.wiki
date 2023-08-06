@@ -36,7 +36,23 @@ All variables which we can find in Async Event responsible for receiving user da
 
 All objects which are needed by server, are inside `Objects > client` Group.
 
-... todo ...
+Variables used by client:
+- `socket` - id of TCP socket used by client (first free available for GM in such executable, from `0...n`); `-1` means there was error creating socket
+- `connect` - id with socket of connection to `ip:port`; `-1` - means there was error connecting
+- `timeout` - number of frames since receiving last data from server in Async Networking event (if > 120, then client is destroyed)
+
+Alarm[0] sends current position of current client every X frames (`5` by default).
+
+As we're not creating server here, only socket on which we can get networking data is equal to `socket` variable. `if (_sock == socket)` is added there only for case that client and server would work at same time on same executable (that is possible), as in that case sockets of server and other players could also arise that event (Async Event is raised at same time for all instances, when any data is received, from any socket).
+
+Generally from what I noticed, when Server ends connection, it doesn't sends any data to clients (however it's possible to send command from server to kick all players, and then disconnect after few frames - that's up to you to add). As a result, only `network_type_data` is the only type of data we can receive, but again, to ensure that nothing weird happens, we're checking if it's really that event using `if (_type == network_type_data)`.
+
+Then, same as in server, we're reading first byte (`u8` unsigned number from 8 bits in buffer), which should contain our "command", and then we're making a switch to perform code we want. `timeout` is reset here to 0, to not end session with server as it's still alive.
+
+In case of `COMMAND_PLAYERS_POS` we're searching for `obj_client_remote_player` with socket id equal to server socket id (IMPORTANT! we cannot send data using `obj_client_remote_player.socket` value, it's rather TAG (just equal to server socket) and gives us no clue about remote client, however for sure it's unique and a very low number enough to fit in one byte). If there's no such instance, we're creating one, and we're setting `socket` (our TAG) variable to one got from server.
+What's good here is that when we don't get `COMMAND_PLAYERS_POS` for some time, this remote player will be automatically created and when we again get some info, it will be recreated (even if in fact this player was still online on server).
+`COMMAND_PING` does nothing, but it's received from server when we're the only player and just resets our `timeout` to 0, as every command does it.
+We don't need to ping server back, as we're sending our position every X frames (by default `5`).
 
 ## Commands
 

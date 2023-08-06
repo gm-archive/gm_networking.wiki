@@ -7,10 +7,10 @@ All objects which are needed by server, are inside `Objects > server` Group.
 ### `obj_server`
 
 Variables used by server:
-`port` - port on which server is created. By default it's taken from macro named `option_port`.
-`buff` - buffer which this object gonna use to create it's data which will be sent to client(s). It's type is `buffer_grow` as every command can sent different amount of data.
-`server` - is id of socket on which we're listening for new connections.
-`clients` - is a `ds_map` in which `key` is an socket id of connected client, and `value` is id of instance of `obj_server_player` which represents it (to help, `obj_server_player` also have it's own `socket` value, so we can use `with(obj_server_player)` to send data to each player, instead of traversing ds_map).
+- `port` - port on which server is created. By default it's taken from macro named `option_port`.
+- `buff` - buffer which this object gonna use to create it's data which will be sent to client(s). It's type is `buffer_grow` as every command can sent different amount of data.
+- `server` - is id of socket on which we're listening for new connections.
+- `clients` - is a `ds_map` in which `key` is an socket id of connected client, and `value` is id of instance of `obj_server_player` which represents it (to help, `obj_server_player` also have it's own `socket` value, so we can use `with(obj_server_player)` to send data to each player, instead of traversing ds_map).
 
 After server is created, Async Network event is listening for incoming connections. Thanks to `var _sock = async_load[? "id"];` we can tell if this event was triggered by GM because someone connected/disconnected, or because we received some data.
 
@@ -27,10 +27,10 @@ if (!ds_map_find_value(clients, _sock) < 0) {
 
 If player connected to that socket is found, we can perform further action. Our assumption is that first BYTE (u8, unsigned, so -127 to 127), is an integer, which tells us what we can find in just received data. We're getting that first byte from buffer which contains data received from client (`var _buff`), and using `switch+case` we're executing actions we want.
 All variables which we can find in Async Event responsible for receiving user data:
-`var _buff` - buffer in which received data is (GM auto-destroys it at end of event)
-`var _command` - first byte, which is our COMMAND
-`var _p` - instance id of client which uses socket from which we got data
-`buff` - previously created buffer of obj_server, which we're using to write some data, to send back (to current socket player, all players, or all except current one)
+- `var _buff` - buffer in which received data is (GM auto-destroys it at end of event)
+- `var _command` - first byte, which is our COMMAND
+- `var _p` - instance id of client which uses socket from which we got data
+- `buff` - previously created buffer of obj_server, which we're using to write some data, to send back (to current socket player, all players, or all except current one)
 
 ## Client
 
